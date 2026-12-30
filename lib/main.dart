@@ -21,12 +21,18 @@ class ListePage extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+
+    int total = 0;
+    for (final depense in depenses) {
+      total += depense.montant;
+    }
+
     return Scaffold(
 
       appBar: AppBar(
         title: const Text('Mes dépenses'),
       ),
-      
+
       body: ListView.builder(
         itemCount: depenses.length,
         itemBuilder: (context, index) {
@@ -34,11 +40,14 @@ class ListePage extends StatelessWidget {
           return ListTile(
             title: Text(depense.libelle),
             subtitle: Text(depense.categorie),
-            trailing: Text(depense.montant.toString()),
+            trailing: Text('${depense.montant} FCFA'),
             );
         },
       ),
-
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Text('Total: $total FCFA', style: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),),
+      ),
     );
   }
 }
