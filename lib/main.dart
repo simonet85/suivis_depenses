@@ -15,9 +15,14 @@ import 'depenses.dart';
     );
   }
 
-class ListePage extends StatelessWidget {
+class ListePage extends StatefulWidget {
   const ListePage({super.key});
 
+  @override
+  State<ListePage> createState() => _ListePageState();
+}
+
+class _ListePageState extends State<ListePage> {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -44,9 +49,22 @@ class ListePage extends StatelessWidget {
             );
         },
       ),
+
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Text('Total: $total FCFA', style: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          setState(() {
+            depenses.add(
+              Depense(
+                libelle: "Taxi", 
+                montant: 200, 
+                categorie: "Transport"));
+          });
+        },
+        child: const Icon(Icons.add),
       ),
     );
   }
